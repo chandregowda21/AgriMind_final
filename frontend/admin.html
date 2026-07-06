@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal — AgriMind</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="loading" class="loading-screen">
+    <div class="spinner"></div>
+    <p>Loading AgriMind...</p>
+  </div>
+
+<div id="portal" class="portal" style="display:none;">
+    <aside class="sidebar">
+      <div class="sidebar-brand">🌿 AgriMind <span class="tag tag-admin">Admin</span></div>
+      <div class="sidebar-nav">
+        <p class="cap">Main Menu</p>
+        <button class="nav-item active" data-section="overview">📊 Overview</button>
+        <button class="nav-item" data-section="users">👥 Users</button>
+        <button class="nav-item" data-section="crops">🌱 All Crops</button>
+        <button class="nav-item" data-section="soil">🧪 Soil Reports</button>
+        <button class="nav-item" data-section="disease">🔬 Disease Reports</button>
+        <button class="nav-item" data-section="marketplace">🏪 Marketplace</button>
+      </div>
+      <div class="sidebar-user">
+        <div class="avatar avatar-red" id="a-avatar">?</div>
+        <div>
+          <div class="nm" id="a-name">—</div>
+          <div class="rl" id="a-role">—</div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="logout-btn" onclick="Agri.logout()">↩ Logout</button>
+      </header>
+      <div class="mobile-nav">
+        <button class="active" data-section="overview">Overview</button>
+        <button data-section="users">Users</button>
+        <button data-section="crops">Crops</button>
+        <button data-section="soil">Soil</button>
+        <button data-section="disease">Disease</button>
+        <button data-section="marketplace">Market</button>
+      </div>
+
+      <main class="content">
+        <section id="a-section-overview" class="section active">
+          <h1 class="page-title">Admin Control Center</h1>
+          <p class="page-sub">Platform-wide statistics across all farmers.</p>
+          <div class="stats-grid" id="a-stats">
+            <div class="skeleton" style="height:88px"></div>
+            <div class="skeleton" style="height:88px"></div>
+            <div class="skeleton" style="height:88px"></div>
+            <div class="skeleton" style="height:88px"></div>
+            <div class="skeleton" style="height:88px"></div>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header"><h3>Platform Statistics</h3></div>
+              <div class="card-body"><canvas id="a-chart" height="220"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3>Recently Added Crops (All Farmers)</h3></div>
+              <div class="card-body" id="a-recent">
+                <div class="skeleton" style="height:48px;margin-bottom:10px"></div>
+                <div class="skeleton" style="height:48px"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="a-section-users" class="section">
+          <div class="section-head">
+            <div>
+              <h1 class="page-title">User Management</h1>
+              <p class="page-sub" style="margin-bottom:0">All registered users on the platform.</p>
+            </div>
+            <div class="field" style="margin:0">
+              <input id="a-user-search" class="search-input" placeholder="Search by name or email..." />
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 id="a-users-count">All Registered Users</h3></div>
+            <div class="card-body" id="a-users-list">
+              <div class="skeleton" style="height:48px;margin-bottom:10px"></div>
+              <div class="skeleton" style="height:48px"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="a-section-crops" class="section">
+          <h1 class="page-title">All Crops</h1>
+          <p class="page-sub">Crops registered by every farmer.</p>
+          <div class="card">
+            <div class="card-body" id="a-crops-list">
+              <div class="skeleton" style="height:48px;margin-bottom:10px"></div>
+              <div class="skeleton" style="height:48px"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="a-section-soil" class="section">
+          <h1 class="page-title">All Soil Reports</h1>
+          <p class="page-sub">Soil analysis reports across the platform.</p>
+          <div class="report-grid" id="a-soil-list">
+            <div class="skeleton" style="height:230px"></div>
+            <div class="skeleton" style="height:230px"></div>
+          </div>
+        </section>
+
+        <section id="a-section-disease" class="section">
+          <h1 class="page-title">All Disease Reports</h1>
+          <p class="page-sub">AI disease predictions across the platform.</p>
+          <div class="card">
+            <div class="card-body" id="a-disease-history">
+              <div class="skeleton" style="height:70px;margin-bottom:10px"></div>
+              <div class="skeleton" style="height:70px"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="a-section-marketplace" class="section">
+          <h1 class="page-title">Marketplace Listings</h1>
+          <p class="page-sub">Products listed by farmers.</p>
+          <div class="product-grid" id="a-product-list">
+            <div class="skeleton" style="height:250px"></div>
+            <div class="skeleton" style="height:250px"></div>
+            <div class="skeleton" style="height:250px"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

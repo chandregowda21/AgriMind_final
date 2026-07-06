@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in — AgriMind</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-head">
+        <div class="logo">🌿</div>
+        <h1>Sign in to AgriMind</h1>
+        <p>Or <a href="register.html">create a new account</a></p>
+      </div>
+
+      <form id="login-form" class="auth-form" autocomplete="off">
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" required placeholder="admin@agrimind.com" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" required placeholder="••••••••" autocomplete="new-password" />
+        </div>
+        <button type="submit" id="login-btn" class="btn btn-primary btn-block">Sign in</button>
+      </form>
+
+      <div class="demo-box">
+        <div class="cap">Quick demo login</div>
+        <button type="button" class="demo-btn" data-email="admin@agrimind.com" data-pass="AgriAdmin#2026">
+          <b>Admin:</b> admin@agrimind.com / AgriAdmin#2026
+        </button>
+        <button type="button" class="demo-btn" data-email="ramesh@example.com" data-pass="AgriFarm#2026">
+          <b>Farmer:</b> ramesh@example.com / AgriFarm#2026
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      document.querySelectorAll(".demo-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.getElementById("email").value = b.getAttribute("data-email");
+          document.getElementById("password").value = b.getAttribute("data-pass");
+        });
+      });
+
+      document.getElementById("login-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var btn = document.getElementById("login-btn");
+        btn.disabled = true; btn.textContent = "Signing in...";
+
+        fetch(API_BASE + "/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: document.getElementById("email").value,
+            password: document.getElementById("password").value
+          })
+        })
+          .then(function (res) { return res.json().then(function (d) { return { ok: res.ok, data: d }; }); })
+          .then(function (r) {
+            if (r.ok) {
+              var scope = Agri.scopeForRole(r.data.user.role);
+              Agri.setAuth(scope, r.data.token, r.data.user);
+              Agri.toast("Login successful!");
+              window.location.href = Agri.homeForRole(r.data.user.role);
+            } else {
+              Agri.toast(r.data.error || "Login failed", "error");
+              btn.disabled = false; btn.textContent = "Sign in";
+            }
+          })
+          .catch(function () {
+            Agri.toast("Network error — is the backend running?", "error");
+            btn.disabled = false; btn.textContent = "Sign in";
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
